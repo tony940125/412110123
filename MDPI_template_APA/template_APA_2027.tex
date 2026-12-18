@@ -59,7 +59,7 @@
 % Add packages and commands here. The following packages are loaded in our class file: fontenc, inputenc, calc, indentfirst, fancyhdr, graphicx, lastpage, ifthen, float, amsmath, amssymb, lineno, setspace, enumitem, mathpazo, booktabs, titlesec, etoolbox, tabto, xcolor, colortbl, soul, multirow, microtype, tikz, refcount, changepage, attrib, upgreek, array, tabularx, pbox, ragged2e, tocloft, marginnote, marginfix, enotez, xstring, subfig, alphalph, ulem, wasysym, mathcomp, pifont, bm, bbm, amsthm, natbib, hyperref, cleveref, scrextend, url, geometry, newfloat, caption, draftwatermark, seqsplit
 \microtypesetup{protrusion=false} % xelatex 相容
 \usepackage{xeCJK}
-\setCJKmainfont{Microsoft JhengHei}
+\setCJKmainfont{Noto Serif CJK TC}
 \renewcommand{\linenumbers}{} % 移除右側（行號）
 %=================================================================
 % Please use the following mathematics environments: Theorem, Lemma, Corollary, Proposition, Characterization, Property, Problem, Example, Hypothesis, Remark, Definition, Notation, Assumption
@@ -67,24 +67,24 @@
 
 %=================================================================
 % Full title of the paper (Capitalized)
-\Title{專業排版與設計}
+\Title{基於檢索之勞動法規}
 
 % Author Orchid ID: enter ID or remove command
 \newcommand{\orcidauthorA}{0000-0000-0000-000X} % Add \orcidA{} behind the author's name
 %\newcommand{\orcidauthorB}{0000-0000-0000-000X} % Add \orcidB{} behind the author's name
 
 % Authors, for the paper (add full first names)
-\Author{蔡東霖 \authormark{1,*} and 林承俊 \authormark{2}}
+\Author{蔡東霖 \authormark{1,*} and 蔡東霖 \authormark{2}}
 
 %\longauthorlist{yes}
 
 % MDPI internal command: Authors, for metadata in PDF
-\AuthorNames{蔡東霖 and 林承俊}
+\AuthorNames{蔡東霖 and 蔡東霖}
 
 % Affiliations / Addresses (Add [1] after \address if there is only one affiliation.)
 \address{%
-\affiliation{1}{淡江大學資訊管理學系; 學號 412110123; tonytsai0125@gmail.com}
-\affiliation{2}{淡江大學資訊管理學系; 學號 412631334; 412631334@o365.tku.edu.tw}}
+\affiliation{1}{淡江大學資訊管理學系; tonytsai0125@gmail.com}
+\affiliation{2}{淡江大學資訊管理學系; tonytsai0125@gmail.com}}
 
 % Contact information of the corresponding author
 \corres{Correspondence: tonytsai0125@gmail.com}
@@ -102,10 +102,10 @@
 %\conference{} % An extended version of a conference paper
 
 % Abstract (Do not insert blank lines, i.e. \\) 
-\abstract{A single paragraph of about 200 words maximum. For research articles, abstracts should give a pertinent overview of the work. We strongly encourage authors to use the following style of structured abstracts, but without headings: (1) Background: Place the question addressed in a broad context and highlight the purpose of the study. (2) Methods: Briefly describe the main methods or treatments applied. (3) Results: Summarize the article's main findings. (4) Conclusions: Indicate the main conclusions or interpretations. The abstract should be an objective representation of the article and it must not contain results that are not presented and substantiated in the main text and should not exaggerate the main~conclusions.}
+\abstract{本研究提出以文件檢索為核心的勞動法規查詢系統設計，透過條文切分、關鍵字比對與排序，協助使用者定位相關法規。本文以可重現的小型示例說明檢索流程、評估方法與風險控制；不將示例視為正式法律意見或實際部署成果。}
 
 % Keywords
-\keyword{keyword 1; keyword 2; keyword 3 (List three to ten pertinent keywords specific to the article; yet reasonably common within the subject discipline.)} 
+\keyword{勞動法規；資訊檢索；關鍵字；來源追溯；資訊管理} 
 
 % The fields PACS, MSC, and JEL may be left empty or commented out if not applicable
 %\PACS{J0101}
@@ -151,363 +151,105 @@
 %}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{listings}
+\lstset{language=Python,basicstyle=\ttfamily\small,numbers=left,numberstyle=\tiny,frame=single,breaklines=true,showstringspaces=false}
 \begin{document}
+\nolinenumbers
+\renewcommand{\contentsname}{目錄}
+\tableofcontents
+\section{研究背景與動機}
+勞動法規涉及工時、休假、工資及勞動契約等議題。一般使用者往往以生活化語句提出問題，但法規資料以正式法律用語編排，兩者存在語意落差。若只依賴一般搜尋引擎，使用者可能無法辨識條文版本與適用條件。因此，本專題以資訊檢索為核心，規劃一套能呈現來源、條號及查詢結果的輔助系統。
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\setcounter{section}{-1} %% Remove this when starting to work on the template.
-\section{How to Use this Template}
+研究目標是建立可追溯的查詢流程，而非取代法律專業判斷。系統應能接受自然語言問題，將問題轉換為檢索條件，依相關程度排列文件，並提供原始法規連結。本文所述架構為設計方案，尚未取得正式系統部署或使用者實驗資料。
+\begin{figure}[H]
+\centering\includegraphics[width=0.32\linewidth]{tku-logo.png}
+\caption{淡江大學校徽：專題研究單位。}\label{fig:tku1}
+\end{figure}
+\clearpage
+\section{文獻探討與需求分析}
+\subsection{資訊檢索與法規資料}
+資訊檢索的主要目的，是從文件集合中找出與查詢需求相關的內容。傳統關鍵字檢索具有可解釋性，適合條號、專有名詞及明確法律術語。向量檢索則可作為後續擴充，用以處理同義詞及口語化問題。兩種方法可以互補，但仍須檢查文件的適用範圍與更新日期。
 
-The template details the sections that can be used in a manuscript. Note that the order and names of article sections may differ from the requirements of the journal (e.g., the positioning of the Materials and Methods section). Please check the instructions on the authors' page of the journal to verify the correct order and names. 
-
-Remove this paragraph and start section numbering with 1. For any questions, please contact the Editorial Office of the journal or \href{mailto:support@mdpi.com}{support@mdpi.com}. For LaTeX-related questions please contact \href{mailto:latex@mdpi.com}{latex@mdpi.com}.%\endnote{This is an endnote.} % To use endnotes, please un-comment \printendnotes below (before References). Only journal Laws uses \footnote.
-
-% The order of the section titles is different for some journals. Please refer to the "Instructions for Authors” on the journal homepage.
-
-\section{Introduction}
-
-The introduction should briefly place the study in a broad context and highlight why it is important. It should define the purpose of the work and its significance. The current state of the research field should be reviewed carefully and key publications cited. Please highlight controversial and diverging hypotheses when necessary. Finally, briefly mention the main aim of the work and highlight the principal conclusions. As far as possible, please keep the introduction comprehensible to scientists outside your particular field of research. Citing a journal paper \citep{ref-journal}.  Now citing a book reference \citep{ref-book1,ref-book2} or other reference types \citep{ref-unpublish,ref-url,ref-proceeding,ref-thesis}. For the following MDPI journals, author-date citation would be recommended: Administrative Sciences, AI in Education, Arts, Behavioral Sciences, Businesses, Catalogs, Commodities, Digital Economy, Econometrics, Economies, Education Sciences, European Journal of Investigation in Health, Psychology and Education, Family Sciences, Future Collections, Libraries, Archives, and Museums, Games, Genealogy, Governance \& Policy, Histories, Humanities, Humans, International Journal of Cognitive Sciences, International Journal of Financial Studies, Investment, Journal of Intelligence, Journal of Innovation, Journalism and Media, Journal of Risk and Financial Management, Journal of Strategic and Applied Marketing, Languages, Laws, Literature, Operations Management, Peace Studies, Project Management Horizons, Psychology International, Publications, Religions, Risks, Sustainable Banking and Finance, Trends in Science Education, Social Sciences, Tourism and Hospitality, Xmanagement,~Youth. 
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Materials and Methods}
-
-The Materials and Methods should be described with sufficient detail to allow others to replicate and build on the published results. Please note that the publication of your manuscript implies that you must make all materials, data, computer code, and protocols associated with the publication available to readers. Please disclose at the submission stage any restrictions on the availability of materials or information. New methods and protocols should be described in detail while well-established methods can be briefly described and appropriately cited.
-
-Research manuscripts reporting large datasets that are deposited in a publicly available database should specify where the data have been deposited and provide the relevant accession numbers. If the accession numbers have not yet been obtained at the time of submission, please state that they will be provided during review. They must be provided prior to publication.
-
-Interventionary studies involving animals or humans, and other studies that require ethical approval, must list the authority that provided approval and the corresponding ethical approval code.
-
-In this section, where applicable, authors are required to disclose details of how generative artificial intelligence (GenAI) has been used in this paper (e.g., to generate text, data, or graphics, or to assist in study design, data collection, analysis, or interpretation). The use of GenAI for superficial text editing (e.g., grammar, spelling, punctuation, and formatting) does not need to be declared.
-
-\begin{quote}
-This is an example of a quote.
-\end{quote}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Results}
-
-This section may be divided by subheadings. It should provide a concise and precise description of the experimental results, their interpretation, and the experimental conclusions that can be drawn.
-
-\subsection{Subsection}
-\subsubsection{Subsubsection}
-
-Bulleted lists look like this:
+法規資料具有階層結構，包含法規名稱、章節、條號與條文。若任意切割文字，可能造成例外條款與主要規則分離，因此建議以條文為基本索引單位，並保留前後文及版本資訊。資料來源以全國法規資料庫與勞動部公開資訊為優先。
+\subsection{功能與非功能需求}
 \begin{itemize}
-\item	First bullet;
-\item	Second bullet;
-\item	Third bullet.
+\item 查詢功能：接受使用者輸入並回傳相關條文。
+\item 來源追溯：顯示法規名稱、條號、版本與官方連結。
+\item 更新管理：記錄資料取得日期，保留版本差異。
+\item 隱私保護：避免儲存不必要的姓名、身分證字號及雇主資料。
 \end{itemize}
-
-Numbered lists can be added as follows:
-\begin{enumerate}
-\item	First item; 
-\item	Second item;
-\item	Third item.
-\end{enumerate}
-
-The text continues here.
-
-\subsection{Figures, Tables and Schemes}
-
-All figures and tables should be cited in the main text as Figure~\ref{fig1}, Table~\ref{tab1}, etc.
-
+\section{系統架構}
+系統分為資料層、索引層、服務層與展示層。資料層負責取得公開法規並清理格式；索引層建立文件與詞彙對應；服務層處理查詢、排序及例外情況；展示層則呈現結果與來源。各層採模組化設計，以降低後續維護成本。
 \begin{figure}[H]
-\includegraphics[width=5.0 cm]{tku-logo}
-\caption{This is a figure. Schemes follow the same formatting.\label{fig1}}
-\end{figure}   
-\unskip
-
-\begin{table}[H] 
-%\small % Change table font size
-\caption{市場焦點\label{tab1}}
-\centering
-\begin{tabular}{llrrr}
-\toprule
-\textbf{時間} & \textbf{名稱} & \textbf{最新價} & \textbf{漲跌} & \textbf{漲跌\%}\\
-\midrule
-12/11 & 台積電     & 2,010.00 & $-$100  & $-$4.74\% \\
-12/12 & 台積電 ADR & 330.97   & +6.71   & +2.07\% \\
-12/12 & 輝達       & 127.530  & +1.96   & +1.56\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The text continues here (Figure~\ref{fig2} and Table~\ref{tab2}).
-
-% Example of a figure that spans the whole page width and with subfigures. The same concept works for tables, too.
-\begin{figure}[H]
-\begin{adjustwidth}{-\extralength}{0cm}
-\centering
-\subfloat[\centering]{\includegraphics[width=4.0cm]{tku-logo}}
-%\hfill
-\subfloat[\centering]{\includegraphics[width=4.0cm]{tku-logo}}\\
-\subfloat[\centering]{\includegraphics[width=4.0cm]{tku-logo}}
-%\hfill
-\subfloat[\centering]{\includegraphics[width=4.0cm]{tku-logo}}
-\end{adjustwidth}
-\caption{This is a wide figure. Schemes follow the same formatting. If there are multiple panels, they should be listed as follows: (\textbf{a}) Description of what is contained in the first panel. (\textbf{b}) Description of what is contained in the second panel. (\textbf{c}) Description of what is contained in the third panel. (\textbf{d})~Description of what is contained in the fourth panel. Figures should be placed in the main text near the first time they are cited.\label{fig2}}
-\end{figure} 
-
+\centering\includegraphics[width=0.32\linewidth]{tku-logo.png}
+\caption{淡江大學校徽：系統設計與實作課程。}\label{fig:tku2}
+\end{figure}
+\clearpage
+\section{檢索方法與資料設計}
+\subsection{文件前處理}
+每筆文件應保存唯一識別碼、法規名稱、條號、正文、來源網址與更新日期。清理程序僅移除多餘空白與無關標記，不應改寫法律條文。若發現資料缺漏，應標示狀態並避免將其當成完整條文。
+\subsection{相關性排序}
+示例採用查詢詞集合與文件詞集合的交集比例作為分數。令查詢詞集合為 $Q$，文件詞集合為 $D$，則
+\begin{equation}
+S(Q,D)=\frac{|Q\cap D|}{\max(1,|Q|)}.
+\end{equation}
+分數介於零與一之間。此方法便於展示基本檢索邏輯，但無法完整處理語意、詞頻與否定語句。正式系統可比較 BM25 與向量檢索，再以人工標註資料評估排序品質。
+\subsection{市場焦點表格}
+下表依課程考題指定資料排版，與勞動法規檢索效能無關，不作為研究實證。
 \begin{table}[H]
-\caption{This is a wide table. Tables should be placed in the main text near the first time they are~cited.\label{tab2}}
-	\begin{adjustwidth}{-\extralength}{0cm}
-		\begin{tabularx}{\fulllength}{CCCC}
-			\toprule
-			\textbf{Title 1}	& \textbf{Title 2}	& \textbf{Title 3}     & \textbf{Title 4}\\
-			\midrule
-\multirow[m]{3}{*}{Entry 1 *}	& Data			& Data			& Data\\
-			  	                   & Data			& Data			& Data\\
-			             	      & Data			& Data			& Data\\
-                   \midrule
-\multirow[m]{3}{*}{Entry 2}    & Data			& Data			& Data\\
-			  	                  & Data			& Data			& Data\\
-			             	     & Data			& Data			& Data\\
-			\bottomrule
-		\end{tabularx}
-	\end{adjustwidth}
-\tablefooter{* Tables may have a footer.}
-\end{table}
-
-%\begin{listing}[H]
-%\caption{Title of the listing}
-%\rule{\columnwidth}{1pt}
-%\raggedright Text of the listing. In font size footnotesize, small, or normalsize. Preferred format: left aligned and single spaced. Preferred border format: top border line and bottom border line.
-%\rule{\columnwidth}{1pt}
-%\end{listing}
-
-Text.
-
-Text.
-
-\subsection{Formatting of Mathematical Components}
-
-This is example 1 of an equation:
-\begin{equation}
-a = 1,
-\end{equation}
-the text following an equation need not be a new paragraph if it continues a sentence. Please punctuate equations as regular text.
-
-This is example 2 of an equation:
-\begin{adjustwidth}{-\extralength}{0cm}
-\begin{equation}
-a = b + c + d + e + f + g + h + i + j + k + l + m + n + o + p + q + r + s + t + u + v + w + x + y + z
-\end{equation}
-\end{adjustwidth}
-
-If the text following an equation starts a new sentence, it should be a new paragraph. Please punctuate equations as regular text.
-
-%% Example of a page in landscape format (with table and table footnote).
-%\startlandscape
-%\begin{table}[H] %% Table in wide page
-%\caption{This is a very wide table.\label{tab3}}
-%	\begin{tabularx}{\textwidth}{CCCC}
-%		\toprule
-%		\textbf{Title 1}	& \textbf{Title 2}	& \textbf{Title 3}	& \textbf{Title 4}\\
-%		\midrule
-%		Entry 1		& Data			& Data			& This cell has some longer content that runs over two lines.\\
-%		Entry 2		& Data			& Data			& Data\textsuperscript{1}\\
-%		\bottomrule
-%	\end{tabularx}
-%	\begin{adjustwidth}{+\extralength}{0cm}
-%     \tablefooter{\textsuperscript{1} This is a table footnote.}
-%	\end{adjustwidth}
-%\end{table}
-%\finishlandscape
-
-Theorem-type environments (including propositions, lemmas, corollaries, etc.) can be formatted as follows:
-%% Example of a theorem:
-\begin{Theorem}
-Example text of a theorem. Theorems, propositions, lemmas, etc., should be numbered sequentially (i.e., Proposition 2 follows Theorem 1). Examples or Remarks use the same formatting, but should be numbered separately, so a document may contain Theorem 1, Remark 1 and Example~1.
-\end{Theorem}
-
-The text continues here. Proofs must be formatted as follows:
-
-%% Example of a proof:
-\begin{proof}[Proof of Theorem 1]
-Text of the proof. Note that the phrase ``of Theorem 1” is optional if it is clear which theorem is being referred to. Always finish a proof with the following symbol.
-\end{proof}
-
-The text continues here.
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Discussion}
-
-Authors should discuss the results and how they can be interpreted from the perspective of previous studies and of the working hypotheses. The findings and their implications should be discussed in the broadest context possible. Future research directions may also be highlighted.
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Conclusions}
-
-This section is not mandatory but can be added to the manuscript if the discussion is unusually long or complex.
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Patents}
-
-This section is not mandatory but may be added if there are patents resulting from the work reported in this manuscript.
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\vspace{6pt} 
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% optional
-%\supplementary{The following supporting information can be downloaded at \linksupplementary{s1}, Figure S1: title; Table S1: title; Video S1: title.}
-
-% Only for journal Methods and Protocols:
-% If you wish to submit a video article, please do so with any other supplementary material.
-% \supplementary{The following supporting information can be downloaded at \linksupplementary{s1}, Figure S1: title; Table S1: title; Video S1: title. A supporting video article is available at doi: link.}
-
-% Only used for preprtints:
-% \supplementary{The following supporting information can be downloaded at the website of this paper posted on \href{https://www.preprints.org/}{Preprints.org}.}
-
-% Only for journal Hardware:
-% If you wish to submit a video article, please do so with any other supplementary material.
-% \supplementary{The following supporting information can be downloaded at \linksupplementary{s1}, Figure S1: title; Table S1: title; Video S1: title.\vspace{6pt}\\
-%\begin{tabularx}{\textwidth}{lll}
-%\toprule
-%\textbf{Name} & \textbf{Type} & \textbf{Description} \\
-%\midrule
-%S1 & Python script (.py) & Script of python source code used in XX \\
-%S2 & Text (.txt) & Script of modelling code used to make Figure X \\
-%S3 & Text (.txt) & Raw data from experiment X \\
-%S4 & Video (.mp4) & Video demonstrating the hardware in use \\
-%... & ... & ... \\
-%\bottomrule
-%\end{tabularx}
-%}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\authorcontributions{For research articles with several authors, a short paragraph specifying their individual contributions must be provided. The following statements should be used ``Conceptualization, X.X. and Y.Y.; methodology, X.X.; software, X.X.; validation, X.X., Y.Y. and Z.Z.; formal analysis, X.X.; investigation, X.X.; resources, X.X.; data curation, X.X.; writing---original draft preparation, X.X.; writing---review and editing, X.X.; visualization, X.X.; supervision, X.X.; project administration, X.X.; funding acquisition, Y.Y. All authors have read and agreed to the published version of the manuscript.''. Please turn to the  \href{http://img.mdpi.org/data/contributor-role-instruction.pdf}{CRediT taxonomy} for the term explanation. Authorship must be limited to those who have contributed substantially to the work~reported.}
-
-\funding{Please add: ``This research received no external funding'' or ``This research was funded by NAME OF FUNDER, grant number XXX''. Check carefully that the details given are accurate and use the standard spelling of funding agency names at \url{https://search.crossref.org/funding}. Any errors may affect your future funding.}
-
-\institutionalreview{In this section, please add the Institutional Review Board Statement and approval number for studies involving humans or animals. You might choose to exclude this statement if the study did not require ethical approval. Please note that the Editorial Office might ask you for further information. Please add ``The study was conducted in accordance with the Declaration of Helsinki, and approved by the Institutional Review Board (or Ethics Committee) of NAME OF INSTITUTE (protocol code XXX and date of approval).” for studies involving humans OR ``The animal study protocol was approved by the Institutional Review Board (or Ethics Committee) of NAME OF INSTITUTE (protocol code XXX and date of approval).” for studies involving animals OR ``Ethical review and approval were waived for this study due to REASON (please provide a detailed justification).” OR ``Not applicable.” for studies not involving humans or animals.}
-
-\informedconsent{Any research article describing a study involving humans should contain this statement. Please add ``Informed consent was obtained from all subjects involved in the study.'' OR ``Patient consent was waived due to REASON (please provide a detailed justification).'' OR ``Not applicable'' for studies not involving humans. You might also choose to exclude this statement if the study did not involve humans.
-
-Written informed consent for publication must be obtained from participating patients who can be identified (including by the patients themselves). Please state ``Written informed consent has been obtained from the patient(s) to publish this paper.” if applicable.}
-
-\dataavailability{It is mandatory for the authors to include a “Data Availability Statement (DAS)” section in their manuscripts, except for the following article types: Book Review, Editorial, Obituary, Correction, Retraction, Expression of Concern. In this section, authors are required to provide details regarding where data supporting their reported results can be found, including links to publicly archived datasets analyzed or generated during the study. Where no new data were created or where data is unavailable due to privacy, legal, or ethical restrictions, a statement is still required. Suggested Data Availability Statements are available in section ``MDPI Research Data Policies” at \url{https://www.mdpi.com/ethics}.} 
-
-%\durcstatement{Current research is limited to the [please insert a specific academic field, e.g., XXX], which is beneficial [share benefits and/or primary use] and does not pose a threat to public health or national security. Authors acknowledge the dual-use potential of the research involving xxx and confirm that all necessary precautions have been taken to prevent potential misuse. As an ethical responsibility, authors strictly adhere to relevant national and international laws about DURC. Authors advocate for responsible deployment, ethical considerations, regulatory compliance, and transparent reporting to mitigate misuse risks and foster beneficial outcomes.}
-
-% Only for journal Nursing Reports
-%\publicinvolvement{Please describe how the public (patients, consumers, carers) were involved in the research. Consider reporting against the GRIPP2 (Guidance for Reporting Involvement of Patients and the Public) checklist. If the public were not involved in any aspect of the research add: ``No public involvement in any aspect of this research''.}
-%
-%% Only for journal Nursing Reports
-%\guidelinesstandards{Please add a statement indicating which reporting guideline was used when drafting the report. For example, ``This manuscript was drafted against the XXX (the full name of reporting guidelines and citation) for XXX (type of research) research''. A complete list of reporting guidelines can be accessed via the equator network: \url{https://www.equator-network.org/}.}
-%
-%% Only for journal Nursing Reports
-%\useofartificialintelligence{Please describe in detail any and all uses of artificial intelligence (AI) or AI-assisted tools used in the preparation of the manuscript. This may include, but is not limited to, language translation, language editing and grammar, or generating text. Alternatively, please state that “AI or AI-assisted tools were not used in drafting any aspect of this manuscript”.}
-
-\acknowledgments{In this section, you can acknowledge any support given that is not covered by the author contribution or funding sections. This may include administrative and technical support, or donations in kind (e.g., materials used for experiments). Where GenAI has been used for purposes such as generating text, data, or graphics, or for study design, data collection, analysis, or interpretation of data, please add ``During the preparation of this manuscript/study, the author(s) used [tool name, version information] for the purposes of [description of use]. The authors have reviewed and edited the output and take full responsibility for the content of this publication.”}
-
-\conflictsofinterest{Declare conflicts of interest or state ``The authors declare no conflicts of interest.” Authors must identify and declare any personal circumstances or interests that may be perceived as inappropriately influencing the representation or interpretation of reported research results. Any role of the funders in the design of the study; in the collection, analyses or interpretation of data; in the writing of the manuscript; or in the decision to publish the results must be declared in this section. If there is no role, please state ``The funders had no role in the design of the study; in the collection, analyses, or interpretation of data; in the writing of the manuscript; or in the decision to publish the~results”.} 
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% Optional
-
-%% Only for journal Encyclopedia
-%\entrylink{The Link to this entry published on the encyclopedia platform.}
-
-\abbreviations{Abbreviations}{%
-The following abbreviations are used in this manuscript:\\
-
-\noindent 
-\begin{tabular}{@{}ll}
-MDPI & Multidisciplinary Digital Publishing Institute\\
-DOAJ & Directory of open access journals\\
-TLA   & Three-letter acronym\\
-LD      & Linear dichroism
+\caption{市場焦點}\label{tab:market}
+\centering
+\begin{tabular}{llrrr}\toprule
+時間 & 名稱 & 最新價 & 漲跌 & 漲跌\% \\ \midrule
+12/11 & 台積電 & 2,010.00 & -100 & -4.74\% \\
+12/12 & 台積電 ADR & 330.97 & +6.71 & +2.07\% \\
+12/12 & 輝達 & 127.530 & +1.96 & +1.56\% \\ \bottomrule
 \end{tabular}
-}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% Optional
-\appendixstart
-\appendix
-\section[\appendixname~\thesection]{}
-\subsection[\appendixname~\thesubsection]{}
-
-The appendix is an optional section that can contain details and data supplemental to the main text---for example, explanations of experimental details that would disrupt the flow of the main text but nonetheless remain crucial to understanding and reproducing the research shown; figures of replicates for experiments of which representative data are shown in the main text can be added here if brief, or as Supplementary Materials. Mathematical proofs of results not central to the paper can be added as an appendix.
-
-\begin{table}[H] 
-\caption{This is a table.\label{tab5}}
-%\newcolumntype{C}{>{\centering\arraybackslash}X}
-\begin{tabularx}{\textwidth}{CCC}
-\toprule
-\textbf{Title 1}	& \textbf{Title 2}	& \textbf{Title 3}\\
-\midrule
-Entry 1		& Data			& Data\\
-Entry 2		& Data			& Data\\
-\bottomrule
-\end{tabularx}
 \end{table}
+\clearpage
+\section{系統實作示例}
+以下 Python 程式展示集合比對與排序。輸入為已完成斷詞的示例資料，避免將空白分詞誤認為完整中文斷詞方法。程式碼使用 listings 自動產生行號，與論文右側行號分開控制。
+\begin{lstlisting}[caption={Keyword retrieval prototype},label={lst:retrieval}]
+def retrieve(query, documents, k=3):
+    q = set(query)
+    if not q:
+        return []
+    ranked = []
+    for doc_id, tokens in documents.items():
+        score = len(q & set(tokens)) / len(q)
+        if score > 0:
+            ranked.append((doc_id, score))
+    ranked.sort(key=lambda x: (-x[1], x[0]))
+    return ranked[:k]
 
-\section[\appendixname~\thesection]{}
+docs = {"A": ["hours", "overtime"],
+        "B": ["leave", "holiday"],
+        "C": ["wage", "overtime"]}
+assert retrieve(["overtime", "hours"], docs) == [
+    ("A", 1.0), ("C", 0.5)]
+assert retrieve([], docs) == []
+assert retrieve(["unknown"], docs) == []
+\end{lstlisting}
+此示例以三筆人工建立的詞彙集合驗證排序邏輯。正式系統須另行導入中文斷詞、法規資料匯入與查詢介面，並對查詢結果提供原文連結。若沒有符合條件的文件，應回傳無結果提示，而不是自行生成未經驗證的法律規則。
+\clearpage
+\section{測試設計與結果說明}
+\subsection{功能測試}
+示例測試涵蓋一般查詢、空查詢及無匹配查詢。一般查詢預期文件 A 排名第一，文件 C 排名第二；其餘兩種查詢預期回傳空集合。這些測試只驗證程式邏輯，不能推論真實法規檢索準確率。
+\subsection{評估指標}
+正式評估可使用 Precision@K 與 Recall@K，分別衡量前 K 筆結果的相關比例及相關文件的涵蓋程度。評估資料應包含工時、休假、工資與契約等不同問題類型，並由具備領域知識的人員建立相關性標註。另可記錄查詢延遲及無結果比例，作為服務品質指標。
+\begin{equation}
+\mathrm{Precision@K}=\frac{\text{相關結果數}}{K}.
+\end{equation}
+\section{討論與限制}
+關鍵字方法容易受到同義詞與口語表達影響；法律條文亦可能因修法而變動。系統應保留更新紀錄，提示使用者查核最新官方資料。若未來加入生成式人工智慧，應限制回答以檢索文件為依據，並在資料不足時明確表示不確定性。本文未進行正式使用者調查，故不宣稱已改善實際使用滿意度。
+\section{結論與未來發展}
+本專題提出具來源追溯能力的勞動法規檢索架構，並透過簡易程式說明查詢排序與例外處理。未來可擴充正式法規資料庫、中文語意檢索、版本管理及使用者介面，並透過標註資料進行量化評估。系統定位為資訊查詢輔助工具，涉及個案權利義務時仍應向主管機關或法律專業人員確認。
+\section*{參考資料}
+\addcontentsline{toc}{section}{參考資料}
+全國法規資料庫：\url{https://law.moj.gov.tw/}。
 
-All appendix sections must be cited in the main text. In the appendices, figures, tables, etc., should be labeled starting with “A”, e.g., Figure A1, Figure A2, etc.
+勞動部：\url{https://www.mol.gov.tw/}。
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{adjustwidth}{-\extralength}{0cm}
-%\MDPIprintendnotes % Un-comment to print endnotes (heading: Note / Notes by count)
-
-\reftitle{References}
-
-% References must be arranged in alphabetical order of the first author in the Reference list and listed individually at the end of the manuscript. We recommend preparing the references with a bibliography software package, such as EndNote, Reference Manager or Zotero to avoid typing mistakes and duplicated references. 
-% Please provide the full name of the journal.
-% Citations and references in the Supplementary Materials are permitted provided that they also appear in the reference list here. 
-
-%=====================================
-% References, variant A: external bibliography
-%=====================================
-% \bibliography{your_external_BibTeX_file}
-%=====================================
-% References, variant B: internal bibliography
-%=====================================
-
-% APA format
-\begin{thebibliography}{999}
-% Reference 1
-\bibitem[\protect\citeauthoryear{Azikiwe \BBA\ Bello}{{2020a}}]{ref-journal}
-Azikiwe, H., \& Bello, A. (2020a). Title of the cited article. \textit{Journal Title}, \textit{Volume}(Issue), 
-Firstpage--Lastpage/Article Number.
-% Reference 2
-\bibitem[\protect\citeauthoryear{Azikiwe \BBA\ Bello}{{2020b}}]{ref-book1}
-Azikiwe, H., \& Bello, A. (2020b). \textit{Book title}. Publisher Name.
-% Reference 3
-\bibitem[Davison(1623/2019)]{ref-book2}
-Davison, T. E. (2019). Title of the book chapter. In A. A. Editor (Ed.), \textit{Title of the book: Subtitle} 
-(pp. Firstpage--Lastpage). Publisher Name. (Original work published 1623) (Optional).
-% Reference 4
-\bibitem[Fistek et al.(2017)]{ref-proceeding}
-Fistek, A., Jester, E., \& Sonnenberg, K. (2017, Month Day). Title of contribution [Type of contribution]. Conference Name, Conference City, Conference Country.
-% Reference 5
-\bibitem[Hutcheson(2012)]{ref-thesis}
-Hutcheson, V. H. (2012). \textit{Title of the thesis} [XX Thesis, Name of Institution Awarding the Degree].
-% Reference 6
-\bibitem[Lippincott \& Poindexter(2019)]{ref-unpublish}
-Lippincott, T., \& Poindexter, E. K. (2019). \textit{Title of the unpublished manuscript} [Unpublished manuscript/Manuscript in prepara-tion/Manuscript submitted for publication]. Department Name, Institution Name.
-% Reference 7
-\bibitem[Harwood(2008)]{ref-url}
-Harwood, J. (2008). \textit{Title of the cited article}. Available online: URL (accessed on Day Month Year).
-\end{thebibliography}
-
-% If authors have biography, please use the format below
-%\section*{Short Biography of Authors}
-%\bio[example-image]{Firstname Lastname}{Biography of first author with a photo.}
-%\bio{Firstname Lastname}{Biography of second author without a photo.}
-
-% For the MDPI journals use author-date citation, please follow the formatting guidelines on http://www.mdpi.com/authors/references
-% To cite two works by the same author: \citeauthor{ref-journal-1a} (\citeyear{ref-journal-1a}, \citeyear{ref-journal-1b}). This produces: Whittaker (1967, 1975)
-% To cite two works by the same author with specific pages: \citeauthor{ref-journal-3a} (\citeyear{ref-journal-3a}, p. 328; \citeyear{ref-journal-3b}, p.475). This produces: Wong (1999, p. 328; 2000, p. 475)
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% for journal Sci
-%\reviewreports{\\
-%Reviewer 1 comments and authors’ response\\
-%Reviewer 2 comments and authors’ response\\
-%Reviewer 3 comments and authors’ response
-%}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\PublishersNote{}
-\end{adjustwidth}
+Manning, C. D., Raghavan, P., and Schütze, H. (2008). Introduction to Information Retrieval. Cambridge University Press.
 \end{document}
-
