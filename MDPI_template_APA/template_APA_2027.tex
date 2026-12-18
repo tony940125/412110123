@@ -158,6 +158,7 @@
 \nolinenumbers
 \renewcommand{\contentsname}{目錄}
 \tableofcontents
+earpage
 \section{研究背景與動機}
 勞動法規涉及工時、休假、工資及勞動契約等議題。一般使用者往往以生活化語句提出問題，但法規資料以正式法律用語編排，兩者存在語意落差。若只依賴一般搜尋引擎，使用者可能無法辨識條文版本與適用條件。因此，本專題以資訊檢索為核心，規劃一套能呈現來源、條號及查詢結果的輔助系統。
 
@@ -166,7 +167,6 @@
 \centering\includegraphics[width=0.32\linewidth]{tku-logo.png}
 \caption{淡江大學校徽：專題研究單位。}\label{fig:tku1}
 \end{figure}
-\clearpage
 \section{文獻探討與需求分析}
 \subsection{資訊檢索與法規資料}
 資訊檢索的主要目的，是從文件集合中找出與查詢需求相關的內容。傳統關鍵字檢索具有可解釋性，適合條號、專有名詞及明確法律術語。向量檢索則可作為後續擴充，用以處理同義詞及口語化問題。兩種方法可以互補，但仍須檢查文件的適用範圍與更新日期。
@@ -185,7 +185,7 @@
 \centering\includegraphics[width=0.32\linewidth]{tku-logo.png}
 \caption{淡江大學校徽：系統設計與實作課程。}\label{fig:tku2}
 \end{figure}
-\clearpage
+earpage
 \section{檢索方法與資料設計}
 \subsection{文件前處理}
 每筆文件應保存唯一識別碼、法規名稱、條號、正文、來源網址與更新日期。清理程序僅移除多餘空白與無關標記，不應改寫法律條文。若發現資料缺漏，應標示狀態並避免將其當成完整條文。
@@ -207,7 +207,7 @@ S(Q,D)=\frac{|Q\cap D|}{\max(1,|Q|)}.
 12/12 & 輝達 & 127.530 & +1.96 & +1.56\% \\ \bottomrule
 \end{tabular}
 \end{table}
-\clearpage
+earpage
 \section{系統實作示例}
 以下 Python 程式展示集合比對與排序。輸入為已完成斷詞的示例資料，避免將空白分詞誤認為完整中文斷詞方法。程式碼使用 listings 自動產生行號，與論文右側行號分開控制。
 \begin{lstlisting}[caption={Keyword retrieval prototype},label={lst:retrieval}]
@@ -232,7 +232,7 @@ assert retrieve([], docs) == []
 assert retrieve(["unknown"], docs) == []
 \end{lstlisting}
 此示例以三筆人工建立的詞彙集合驗證排序邏輯。正式系統須另行導入中文斷詞、法規資料匯入與查詢介面，並對查詢結果提供原文連結。若沒有符合條件的文件，應回傳無結果提示，而不是自行生成未經驗證的法律規則。
-\clearpage
+earpage
 \section{測試設計與結果說明}
 \subsection{功能測試}
 示例測試涵蓋一般查詢、空查詢及無匹配查詢。一般查詢預期文件 A 排名第一，文件 C 排名第二；其餘兩種查詢預期回傳空集合。這些測試只驗證程式邏輯，不能推論真實法規檢索準確率。
